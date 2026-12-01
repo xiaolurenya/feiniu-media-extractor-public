@@ -1,15 +1,24 @@
 # 媒资下载台 · 公开部署仓库
-本仓库只提供 Docker Compose 部署说明，用于拉取镜像运行。**核心解析源码不公开**。
-## 镜像
+本仓库只提供 Docker Compose 部署说明，用于拉取 Docker Hub 镜像运行。**核心 Git 源码不公开**。
+## Docker Hub 镜像
 ```text
-ghcr.io/xiaolurenya/feiniu-media-extractor:latest
+xiaoluya/feiniu-media-extractor:1.0.7
+xiaoluya/feiniu-media-extractor:latest
+```
+镜像 digest：
+```text
+sha256:6a6630c7f66419851141985f049723cd854ce49abce4e29ff0283739f9a18e21
+```
+仓库地址：
+```text
+https://hub.docker.com/r/xiaoluya/feiniu-media-extractor
 ```
 ## docker-compose.yml
 把下面内容保存为 `docker-compose.yml`：
 ```yaml
 services:
   media-extractor:
-    image: ghcr.io/xiaolurenya/feiniu-media-extractor:latest
+    image: xiaoluya/feiniu-media-extractor:1.0.7
     container_name: feiniu-media-extractor
     restart: unless-stopped
     ports:
@@ -37,20 +46,9 @@ services:
       retries: 3
       start_period: 20s
 ```
-## .env.example
-```env
-PORT=8765
-DOWNLOAD_DIR=/downloads
-DEFAULT_SPEED_MODE=fast
-YTDLP_CONCURRENT_FRAGMENTS=16
-ARIA2_MAX_CONNECTION=16
-MAX_FILESIZE=1500M
-YTDLP_FORMAT=best[height<=720]/best
-TZ=Asia/Shanghai
-```
 ## 启动
 ```bash
-cp .env.example .env
+docker compose pull
 docker compose up -d
 ```
 打开：
@@ -68,5 +66,5 @@ http://设备IP:8765
 - 不会去除作者上传前烧进画面的 Logo / 字幕水印；
 - 支持自定义下载目录；
 - 抖音使用浏览器获取真实 CDN 地址后走 aria2c 多连接分片，失败自动回退 yt-dlp；
-- 私有核心源码仓库：`feiniu-media-extractor-src`（不公开）。
+- 私有核心 Git 源码仓库：`feiniu-media-extractor-src`（不公开）。
 
