@@ -1,6 +1,6 @@
 services:
   media-extractor:
-    image: xiaoluya/feiniu-media-extractor:1.0.7
+    image: xiaoluya/feiniu-media-extractor:1.0.8@sha256:a4a6491e36e259a4715c035d37292527cc7be2ad9df30d1e5297918a76e71656
     container_name: feiniu-media-extractor
     restart: unless-stopped
     ports:
@@ -10,20 +10,6 @@ services:
       - ./logs:/app/logs
     environment:
       TZ: Asia/Shanghai
-      PORT: "8765"
-      DOWNLOAD_DIR: /downloads
-      FFMPEG_PATH: /usr/bin/ffmpeg
-      NODE_BIN: node
-      CHROMIUM_PATH: /usr/bin/chromium
       DEFAULT_SPEED_MODE: fast
       YTDLP_CONCURRENT_FRAGMENTS: "16"
       ARIA2_MAX_CONNECTION: "16"
-      MAX_FILESIZE: "1500M"
-      YTDLP_FORMAT: "best[height<=720]/best"
-      YTDLP_EXTRA: ""
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen("http://127.0.0.1:8765/api/health", timeout=5)"]
-      interval: 30s
-      timeout: 8s
-      retries: 3
-      start_period: 20s
