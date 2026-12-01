@@ -1,13 +1,13 @@
-# 轻影 Qingying
+# 链取 Lianqu
 
-> 一套部署在自有 NAS / 服务器上的网页版媒体解析下载台。粘贴公开分享链接，解析原始媒体地址，保存到本地目录。
+> 一套部署在自有 NAS / 服务器上的链接转存工具。粘贴公开分享链接，解析原始文件地址，保存到本地目录。
 
-轻影面向飞牛 NAS、x86 服务器与 ARM 设备提供统一的网页端下载体验。无需手机 App，不需要注册账号，解析与下载均运行在自己的设备上。
+链取面向飞牛 NAS、x86 服务器与 ARM 设备提供统一的网页端下载体验。无需手机 App，不需要注册账号，解析与下载均运行在自己的设备上。
 
 ## 功能
 
 - 公开视频 / 图集分享链接解析
-- 尽量获取平台原始媒体地址，减少平台后加的分享水印
+- 尽量获取平台原始文件地址，减少平台后加的分享标记
 - 抖音公开内容：本地浏览器生成匿名 Cookie 与签名，获取真实 CDN 地址
 - 其它公开视频站：使用 `yt-dlp` 解析下载
 - `aria2c` 多连接分片下载、断点续传
@@ -96,13 +96,13 @@ http://设备IP:8765
 推荐飞牛 NAS 用户使用 FPK 安装。
 
 ```text
-Qingying-1.0.8-Feiniu.fpk
+Lianqu-1.0.8-Feiniu.fpk
 ```
 
 下载：
 
 ```text
-https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/download/qingying-v1.0.8/Qingying-1.0.8-Feiniu.fpk
+https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/download/lianqu-v1.0.8/Lianqu-1.0.8-Feiniu.fpk
 ```
 
 FPK 特性：
@@ -165,6 +165,6 @@ Docker Compose 部署时，上述目录位于 compose 文件同级目录。FPK �
 ## 链接
 
 - Docker Hub：`https://hub.docker.com/r/xiaoluya/feiniu-media-extractor`
-- FPK Release：`https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/tag/qingying-v1.0.8`
+- FPK Release：`https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/tag/lianqu-v1.0.8`
 - 公开部署仓：`https://github.com/xiaolurenya/feiniu-media-extractor-public`
 - 私有核心源码仓：`feiniu-media-extractor-src`
