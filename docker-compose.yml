@@ -9,8 +9,21 @@ services:
       - ./downloads:/downloads
       - ./logs:/app/logs
     environment:
+      TZ: Asia/Shanghai
       PORT: "8765"
       DOWNLOAD_DIR: /downloads
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      NODE_BIN: node
+      CHROMIUM_PATH: /usr/bin/chromium
+      DEFAULT_SPEED_MODE: fast
+      YTDLP_CONCURRENT_FRAGMENTS: "16"
+      ARIA2_MAX_CONNECTION: "16"
       MAX_FILESIZE: "1500M"
-      YTDLP_FORMAT: "bestvideo*+bestaudio/best"
-      TZ: Asia/Shanghai
+      YTDLP_FORMAT: "best[height<=720]/best"
+      YTDLP_EXTRA: ""
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen("http://127.0.0.1:8765/api/health", timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
