@@ -7,7 +7,7 @@ xiaoluya/feiniu-media-extractor:latest
 ```
 镜像 digest：
 ```text
-sha256:6a6630c7f66419851141985f049723cd854ce49abce4e29ff0283739f9a18e21
+sha256:ce8917f0d8d629344fd064ed71760837fc517b3be9ef965960e0751abeaddce5
 ```
 仓库地址：
 ```text
