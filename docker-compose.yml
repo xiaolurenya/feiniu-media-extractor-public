@@ -1,0 +1,16 @@
+services:
+  media-extractor:
+    image: ghcr.io/xiaolurenya/feiniu-media-extractor:latest
+    container_name: feiniu-media-extractor
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./downloads:/downloads
+      - ./logs:/app/logs
+    environment:
+      PORT: "8765"
+      DOWNLOAD_DIR: /downloads
+      MAX_FILESIZE: "1500M"
+      YTDLP_FORMAT: "bestvideo*+bestaudio/best"
+      TZ: Asia/Shanghai
