@@ -1,6 +1,6 @@
 services:
   media-extractor:
-    image: ghcr.io/xiaolurenya/feiniu-media-extractor:latest
+    image: xiaoluya/feiniu-media-extractor:1.0.7
     container_name: feiniu-media-extractor
     restart: unless-stopped
     ports:
