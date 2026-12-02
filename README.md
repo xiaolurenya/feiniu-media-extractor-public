@@ -1,8 +1,8 @@
 # 链取 Lianqu
 
-> 一套部署在自有 NAS / 服务器上的链接转存工具。粘贴公开分享链接，解析原始文件地址，保存到本地目录。
+> 自有 NAS / 服务器上的链接转存工具。粘贴公开分享链接，解析原始文件地址，保存到本地目录。
 
-链取面向飞牛 NAS、x86 服务器与 ARM 设备提供统一的网页端下载体验。无需手机 App，不需要注册账号，解析与下载均运行在自己的设备上。
+链取面向飞牛 NAS、x86 服务器与 ARM 设备提供网页端下载体验。解析与下载均运行在自有设备上，不需要手机 App，不需要注册账号。
 
 ## 功能
 
@@ -15,7 +15,7 @@
 - 自定义保存目录
 - 任务状态、下载日志、文件列表
 - 桌面端响应式管理界面
-- 飞牛 FPK 一键安装
+- 飞牛 FPK 安装
 - Docker Hub 多架构镜像，支持 x86_64 / ARM64
 
 ## 平台支持
@@ -93,25 +93,32 @@ http://设备IP:8765
 
 ## 飞牛 FPK
 
-推荐飞牛 NAS 用户使用 FPK 安装。
+飞牛应用中心对 `platform = all` 校验较严格。v1.0.9 使用本机官方 `fnpack create` / `fnpack build` 模板重打包，并按架构分别发布：
 
 ```text
-Lianqu-1.0.8-Feiniu.fpk
+Lianqu-1.0.9-x86-Feiniu.fpk
+Lianqu-1.0.9-arm-Feiniu.fpk
 ```
 
 下载：
 
 ```text
-https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/download/lianqu-v1.0.8/Lianqu-1.0.8-Feiniu.fpk
+https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/download/lianqu-v1.0.9/Lianqu-1.0.9-x86-Feiniu.fpk
+https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/download/lianqu-v1.0.9/Lianqu-1.0.9-arm-Feiniu.fpk
 ```
+
+按 NAS 架构选择对应包。
 
 FPK 特性：
 
-- 安装向导可设置访问端口，默认 `8765`
-- 桌面图标使用端口变量入口
-- 数据目录映射到飞牛应用数据目录
-- 顶层图标、应用详情图标、网页图标统一
-- 支持 x86_64 / ARM64 飞牛 NAS
+- 使用官方 `fnpack` 模板构建
+- `platform = x86` / `platform = arm` 明确分平台
+- 去掉易触发校验问题的 `os_min_version`
+- 固定高端口 `8765`
+- `desktop_applaunchname = Lianqu.Application` 与 `ui/config` 完全一致
+- `config/privilege` / `config/resource` 按官方模板格式
+- ICON.PNG / ICON_256.PNG 均为 RGBA 透明圆角图标
+- 绑定 Docker Hub 多架构 digest
 
 ## 下载模式
 
@@ -165,6 +172,6 @@ Docker Compose 部署时，上述目录位于 compose 文件同级目录。FPK �
 ## 链接
 
 - Docker Hub：`https://hub.docker.com/r/xiaoluya/feiniu-media-extractor`
-- FPK Release：`https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/tag/lianqu-v1.0.8`
+- FPK Release：`https://github.com/xiaolurenya/feiniu-media-extractor-public/releases/tag/lianqu-v1.0.9`
 - 公开部署仓：`https://github.com/xiaolurenya/feiniu-media-extractor-public`
 - 私有核心源码仓：`feiniu-media-extractor-src`
